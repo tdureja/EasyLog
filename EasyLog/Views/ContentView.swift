@@ -44,7 +44,7 @@ struct ContentView: View {
 
         
         if let data = UserDefaults.standard.data(forKey: "AppData"), let decoded = try? JSONDecoder().decode(AppData.self, from: data){
-            
+
             _savedWorkouts = State(initialValue: decoded.workouts)
             _savedCategories = State(initialValue: decoded.categories)
             _savedExerciseDefinitions = State(initialValue: decoded.exerciseDefinitions)
@@ -82,13 +82,6 @@ struct ContentView: View {
             saveAppData() // to be created
         }
         
-        if let data = UserDefaults.standard.data(forKey: "AppData"){
-            if let decoded = try? JSONDecoder().decode([Workout].self, from: data){
-                _savedWorkouts = State(initialValue: decoded)
-            }
-        } else {
-            _savedWorkouts = State(initialValue: [])
-        }
     }
     
     func saveAppData(){
