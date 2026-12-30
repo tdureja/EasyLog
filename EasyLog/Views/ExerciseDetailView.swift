@@ -8,7 +8,7 @@
 import SwiftUI
 
 struct ExerciseDetailView: View{
-    @Binding var exercise: WorkoutExercise
+    @Binding var exercise: ExerciseInstance
 
     
     

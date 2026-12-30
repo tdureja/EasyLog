@@ -10,6 +10,7 @@ A running log of development sessions and next steps.
 
 ## Open Items
 
+- [ ] **Broken build (definitionId change):** `ExerciseInstance` now stores `definitionId` instead of `definition`. Still need to fix the name lookup (`Text(exercise.definition.name)`) in `WorkoutView.swift:48` and `PastWorkoutView.swift:20`. They may need `savedExerciseDefinitions` passed in.
 - [ ] **Embedded definitions:** `WorkoutExercise` stores a full copy of `ExerciseDefinition` instead of referencing it by id. Revisit when wiring to the backend.
 - [ ] **Unit mismatch:** Swift `WeightUnit` is `lbs`/`kg`, the backend enum is `LBS`/`KG`. Needs mapping or matching raw values before the app can talk to the API.
 - [ ] **Ordering:** double check that exercise instances and sets come back in a stable order (no `@OrderColumn` or order index on the backend).

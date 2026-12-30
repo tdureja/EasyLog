@@ -6,9 +6,9 @@
 //
 import Foundation
 
-struct WorkoutExercise: Codable, Identifiable, Equatable {
+struct ExerciseInstance: Codable, Identifiable, Equatable {
     var id: UUID = UUID()
-    var definition: ExerciseDefinition
+    var definitionId: UUID
     var unit: WeightUnit = .lbs
     var sets: [SetEntry] = []
 }

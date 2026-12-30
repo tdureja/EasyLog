@@ -18,7 +18,7 @@ struct ActiveWorkoutView: View{
     @State private var isAddingExercise: Bool = false
     @State private var selectedExercise: ExerciseDefinition? = nil
     @State private var showDiscardAlert = false
-    @State var exercises: [WorkoutExercise]
+    @State var exercises: [ExerciseInstance]
     
     
 
@@ -35,7 +35,7 @@ struct ActiveWorkoutView: View{
                         NavigationLink{
                             ExerciseDetailView(exercise: $exercise)
                         } label: {
-                            Text(exercise.definition.name)
+                            Text(savedExerciseDefinitions.first(where: { $0.id == exercise.definitionId})?.name ?? "Unknown")
                         }
                     }
                 }
@@ -97,15 +97,15 @@ struct ActiveWorkoutView: View{
             guard let definition = selectedExercise else { return }
             
             let alreadyExists = exercises.contains{
-                $0.definition.id == definition.id
+                $0.definitionId == definition.id
             }
             
             if !alreadyExists{
-                let newWorkoutExercise = WorkoutExercise(
+                let newExerciseInstance = ExerciseInstance(
                     id: UUID(),
-                    definition: definition,
+                    definitionId: definition.id,
                 )
-                exercises.append(newWorkoutExercise)
+                exercises.append(newExerciseInstance)
             }
                         
             selectedExercise = nil
