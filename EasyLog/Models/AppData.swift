@@ -7,7 +7,7 @@
 
 import Foundation
 
-struct AppData: Codable {
+struct AppData: Codable, Equatable {
     var workouts: [Workout]
     var categories: [String]
     var exerciseDefinitions: [ExerciseDefinition]

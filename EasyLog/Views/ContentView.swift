@@ -13,7 +13,9 @@ struct ContentView: View {
     @State var savedWorkouts: [Workout] = []
     @State var savedCategories: [String] = []
     @State var savedExerciseDefinitions: [ExerciseDefinition] = []
+    @State private var isDataUnreadable = false
 
+    private let store = AppDataStore()
     
     init(){
         
@@ -43,12 +45,17 @@ struct ContentView: View {
         UITabBar.appearance().unselectedItemTintColor = UIColor.lightGray
 
         
-        if let data = UserDefaults.standard.data(forKey: "AppData"), let decoded = try? JSONDecoder().decode(AppData.self, from: data){
-
+        switch store.load() {
+        case .loaded(let decoded):
             _savedWorkouts = State(initialValue: decoded.workouts)
             _savedCategories = State(initialValue: decoded.categories)
             _savedExerciseDefinitions = State(initialValue: decoded.exerciseDefinitions)
-        } else {
+
+        case .unreadable:
+            // leave the saved data alone: no presets and no saving
+            _isDataUnreadable = State(initialValue: true)
+
+        case .empty:
             let categoryPresets = ["Push", "Pull", "Legs", "Cardio", "Full Body", "Chest and Back", "Back and Biceps", "Core"]
 
             let exercisePresets: [ExerciseDefinition] = [
@@ -79,7 +86,7 @@ struct ContentView: View {
             _savedCategories = State(initialValue: categoryPresets)
             _savedExerciseDefinitions = State(initialValue: exercisePresets)
             
-            saveAppData() // to be created
+            saveAppData()
         }
         
     }
@@ -91,15 +98,19 @@ struct ContentView: View {
             exerciseDefinitions: savedExerciseDefinitions
         )
         
-        if let encoded = try? JSONEncoder().encode(appData){
-            UserDefaults.standard.set(encoded, forKey: "AppData")
-        }
+        store.save(appData)
     }
     
 
     var body: some View {
+        if isDataUnreadable {
+            UnreadableDataView()
+        } else {
+            tabs
+        }
+    }
 
-        
+    private var tabs: some View {
         TabView{
             WorkoutView(savedWorkouts: $savedWorkouts, savedCategories: $savedCategories, savedExerciseDefinitions: $savedExerciseDefinitions)
                 .tabItem{
@@ -113,15 +124,15 @@ struct ContentView: View {
                 .tabItem{
                     Text("Motivation")
                 }
-        } // needs to use saveappdata call once saveappdata is created
+        }
         .tint(Theme.accent)
         .onChange(of: savedWorkouts) {
             saveAppData()
-//            if let encoded = try? JSONEncoder().encode(savedWorkouts){
-//                UserDefaults.standard.set(encoded, forKey: "SavedData")
-//            }
         }
         .onChange(of: savedCategories){
+            saveAppData()
+        }
+        .onChange(of: savedExerciseDefinitions){
             saveAppData()
         }
     }

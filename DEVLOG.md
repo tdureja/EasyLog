@@ -16,7 +16,7 @@ A running log of development sessions and next steps.
 
 ### To look at next session (not required fixes)
 
-- [ ] **Save trigger:** `ContentView` only calls `saveAppData()` when `savedWorkouts` or `savedCategories` change, not `savedExerciseDefinitions`. A custom exercise is lost if the app closes before another save.
+- [x] **Save trigger:** custom exercises were lost if the app closed before another save. `ContentView` now also saves when `savedExerciseDefinitions` changes.
 - [ ] **Workout delete:** deleting a workout that has exercise instances will likely hit a foreign key error, since `Workout` has no cascade to its `ExerciseInstance`s. Delete is untested.
 - [ ] **Silent PUT:** `PUT /workouts/{id}` returns 200 and does nothing for an unknown id, unlike the other endpoints, which return 404.
 
